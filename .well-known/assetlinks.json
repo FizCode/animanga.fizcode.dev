@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.fizcode.animanga",
+      "sha256_cert_fingerprints": [
+        "F5:17:A7:82:C6:94:63:F0:30:AE:DF:F3:C7:B3:99:A6:5B:D2:CC:1C:85:FC:82:FE:D7:B8:42:73:C1:7F:A7:09",
+        "56:A6:18:1E:CB:A1:D1:47:16:06:A6:79:7C:F6:68:9C:97:1F:26:74:8A:86:BE:00:FE:EA:D1:BB:E7:BF:7C:80",
+        "76:68:38:5B:58:0A:A8:D0:81:05:70:71:4E:EC:66:B4:17:95:8C:09:49:82:53:79:B2:3D:91:F9:94:AA:1B:13"
+      ]
+    }
+  }
+]
