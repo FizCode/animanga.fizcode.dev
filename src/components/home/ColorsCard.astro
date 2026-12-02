@@ -1,0 +1,70 @@
+---
+import { DEFAULT_SEED, SEEDS } from '@/lib/theme';
+import IconChip from '@/components/ui/IconChip.astro';
+import SeedSwatch from '@/components/ui/SeedSwatch.astro';
+---
+
+<!-- The wide feature card: its swatches re-theme the whole page, like Material You does in the app -->
+<div class="colors reveal">
+  <div class="copy">
+    <IconChip icon="palette" tone="surface" />
+    <h3>Your colors, not mine</h3>
+    <p class="type-body-sm">
+      Material You dynamic color: the app takes its palette from your wallpaper, in light, dark or system theme. This
+      page does it too. Try a color below.
+    </p>
+  </div>
+  <div role="group" aria-label="Preview theme color" class="swatches">
+    {SEEDS.map(({ seed, lobes }) => <SeedSwatch seed={seed} lobes={lobes} pressed={seed === DEFAULT_SEED} />)}
+  </div>
+</div>
+
+<style>
+  .colors {
+    grid-column: span 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-28);
+    padding: var(--space-36);
+    border-radius: var(--shape-4xl);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .colors {
+      transition:
+        border-radius var(--duration-long) var(--ease-spring),
+        transform var(--duration-long) var(--ease-spring);
+    }
+  }
+  .colors:hover { border-radius: var(--shape-xl); transform: var(--lift-hover); }
+  /* The chip swaps its colors so it stands out on the primary fill */
+  .colors :global(.chip) { background: var(--color-on-primary); color: var(--color-primary); }
+  .copy {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+  h3 {
+    margin: 0;
+    font: var(--weight-extrabold) 32px/1.05 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  p { margin: 0; max-width: 440px; opacity: 0.9; }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: var(--space-8);
+    border-radius: var(--shape-full);
+    background: var(--color-on-primary);
+    color: var(--color-on-surface);
+  }
+
+  @media (max-width: 640px) {
+    .colors { grid-column: auto; padding: var(--space-24); border-radius: var(--shape-2xl); }
+  }
+</style>

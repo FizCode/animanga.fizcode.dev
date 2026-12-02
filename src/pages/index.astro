@@ -1,0 +1,26 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import AmbientShapes from '@/components/layout/AmbientShapes.astro';
+import BottomNav from '@/components/layout/BottomNav.astro';
+import Hero from '@/components/home/Hero.astro';
+import TourSection from '@/components/home/TourSection.astro';
+import FeaturesSection from '@/components/home/FeaturesSection.astro';
+import PrivacySection from '@/components/home/PrivacySection.astro';
+import MadeBySection from '@/components/home/MadeBySection.astro';
+import FaqSection from '@/components/home/FaqSection.astro';
+import GetAppSection from '@/components/home/GetAppSection.astro';
+import { appSchema } from '@/lib/seo';
+import { site } from '@/data/site';
+---
+
+<Layout title={`${site.appName} — Anime & Manga for Android`} jsonLd={appSchema()}>
+  <AmbientShapes />
+  <Hero />
+  <TourSection />
+  <FeaturesSection />
+  <PrivacySection />
+  <MadeBySection />
+  <FaqSection />
+  <GetAppSection />
+  <BottomNav slot="dock" action={{ href: site.playStoreUrl, label: `Get ${site.appName} on Google Play`, newTab: true }} />
+</Layout>

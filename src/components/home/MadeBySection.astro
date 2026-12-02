@@ -1,0 +1,42 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import TagList from '@/components/ui/TagList.astro';
+import { techStack } from '@/data/landing';
+import { site } from '@/data/site';
+---
+
+<section id="built" class="container section reveal">
+  <h2 class="type-title-lg">Made by one person</h2>
+  <div class="body">
+    <p class="type-headline-sm">
+      {site.appName} is my own app: a modular Jetpack Compose app with Material 3 dynamic color,{' '}
+      <strong>designed and built end to end.</strong>
+    </p>
+    <TagList items={techStack} label="Tech stack" variant="glass" />
+    <Button href={site.caseStudyUrl} size="md" variant="tonal" class="case">
+      Read the case study on fizcode.dev
+      <Icon name="arrow-right" size="sm" bold />
+    </Button>
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-48);
+    padding-block: var(--space-40) var(--space-96);
+  }
+  h2 { margin: 0; flex: 1 1 240px; }
+  .body {
+    flex: 3 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-28);
+  }
+  p { margin: 0; }
+  .body :global(.case) { padding: 0 16px 0 22px; gap: 10px; }
+</style>

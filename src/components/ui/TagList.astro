@@ -1,0 +1,32 @@
+---
+interface Props {
+  items: readonly string[];
+  label: string;
+  /** outlined: border on the surface color; solid: surface fill, no border (on tonal backgrounds); glass: see-through */
+  variant?: 'outlined' | 'solid' | 'glass';
+}
+
+const { items, label, variant = 'outlined' } = Astro.props;
+---
+
+<ul aria-label={label} class:list={['tags', variant]}>
+  {items.map((item) => <li class="type-tag">{item}</li>)}
+</ul>
+
+<style>
+  .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+  li {
+    padding: 9px 14px;
+    border-radius: var(--shape-full);
+  }
+  .outlined li { border: 1px solid var(--color-outline-variant); background: var(--color-surface); }
+  .solid li { background: var(--color-surface); color: var(--color-on-surface); }
+  .glass li { border: 1px solid var(--color-outline-variant); background: var(--glass-fill); }
+</style>

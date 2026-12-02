@@ -1,0 +1,83 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { faqs } from '@/data/landing';
+---
+
+<!--
+  Native <details>: opens and closes without a script, works with the keyboard and screen readers,
+  and the browser's find-in-page opens the answer that holds the match. `name` keeps one open at a time.
+-->
+<section id="faq" class="container section reveal">
+  <h2 class="type-title-lg">Questions</h2>
+  <div class="list">
+    {
+      faqs.map((faq, i) => (
+        <details name="faq" open={i === 0}>
+          <summary>
+            <span>{faq.q}</span>
+            <span class="chev">
+              <Icon name="chevron-down" size="sm" bold />
+            </span>
+          </summary>
+          <p class="type-body-sm muted">{faq.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-48);
+    padding-block: var(--space-40) var(--space-96);
+  }
+  h2 { margin: 0; flex: 1 1 240px; }
+  .list {
+    flex: 3 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  details {
+    border-radius: var(--shape-xl);
+    transition: background var(--duration-theme) var(--ease-standard);
+  }
+  details[open] { background: var(--color-surface-container); }
+  summary {
+    list-style: none;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: 18px 24px;
+    border-radius: var(--shape-xl);
+    cursor: pointer;
+    font: var(--weight-bold) var(--type-title-md)/1.3 var(--font-display);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  .chev {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chev { transition: transform 0.35s var(--ease-spring); }
+  }
+  details[open] .chev { transform: rotate(180deg); }
+  p {
+    margin: 0;
+    max-width: 640px;
+    padding: 0 24px 24px;
+    line-height: 1.7;
+  }
+</style>

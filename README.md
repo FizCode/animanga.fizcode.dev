@@ -1,31 +1,64 @@
 # animanga.fizcode.dev
 
-Static site for `https://animanga.fizcode.dev`, served by GitHub Pages.
-
-Its main job is to host the Digital Asset Links file that ties the AniManga Android app (`dev.fizcode.animanga`) to this domain, which Google needs for credential sharing and app links on Google Play:
+The website of **AniManga Info**, the Android app (`dev.fizcode.animanga`). It is a landing page for the app, and it hosts the Digital Asset Links file that ties the app to this domain (Google needs it for credential sharing and app links):
 
 ```
 https://animanga.fizcode.dev/.well-known/assetlinks.json
 ```
 
-## Files
+Built with [Astro](https://astro.build) and deployed to GitHub Pages by GitHub Actions. It shares its design language with [fizcode.dev](https://fizcode.dev): the same tokens, shapes, glass header, bottom dock and five color themes in light and dark, with the app's own indigo as the default.
 
-| Path | Purpose |
-| --- | --- |
-| `.well-known/assetlinks.json` | Android Digital Asset Links statement (package name and signing certificate fingerprints) |
-| `CNAME` | Custom domain for GitHub Pages |
-| `.nojekyll` | Stops Jekyll from skipping the `.well-known` dot-folder |
-| `index.html` | Minimal landing page linking to the [privacy policy](https://fizcode.dev/privacy/animanga) |
+## Project structure
+
+The same layering as the fizcode.dev portfolio: content and facts in `data/`, pure helpers in `lib/`, presentation in `components/`, behaviour in `scripts/`.
+
+```text
+/
+├── public/
+│   ├── .well-known/assetlinks.json   # Android Digital Asset Links (package name + signing fingerprints)
+│   ├── CNAME                         # Custom domain for GitHub Pages
+│   ├── .nojekyll
+│   └── favicon.png                   # The app icon
+├── src/
+│   ├── assets/                       # App icon and phone screenshots (optimized to WebP at build)
+│   ├── components/
+│   │   ├── ui/                       # Small reusable pieces (Button, Icon, PhoneFrame, TagList, …)
+│   │   ├── layout/                   # Glass header, bottom dock, footer, ambient shapes, fonts
+│   │   └── home/                     # Sections of the landing page
+│   ├── data/                         # site.ts (app facts and links), landing.ts (section copy), screens.ts, icons.ts
+│   ├── layouts/Layout.astro
+│   ├── lib/                          # Theme, shape and SEO helpers
+│   ├── pages/                        # index, 404, robots.txt, sitemap.xml
+│   ├── scripts/                      # Theme switching, header/dock on scroll, scroll spy, shape morph
+│   └── styles/                       # tokens.css, base.css
+├── astro.config.mjs
+└── package.json
+```
+
+## Commands
+
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `npm install`     | Install dependencies                        |
+| `npm run dev`     | Start the dev server at `localhost:4321`    |
+| `npm run build`   | Build the site to `./dist/`                 |
+| `npm run preview` | Preview the build locally                   |
+
+## Editing
+
+- **Copy and links**: app facts, the Play Store link and the privacy policy link are in `src/data/site.ts`; the tour, features, privacy points and FAQ are in `src/data/landing.ts`.
+- **Screenshots**: replace the files in `src/assets/screens/` (portrait, about 1080×2400) and update the alt text in `src/data/screens.ts`.
+- **Colors and type**: `src/styles/tokens.css`.
 
 ## Deploy
 
-Pushing to `main` redeploys the site (Settings → Pages → Deploy from branch `main`, `/ (root)`).
+Pushing to `main` builds and deploys the site with `.github/workflows/deploy.yml`. In the repository, **Settings → Pages → Source** must be **GitHub Actions**.
 
 DNS: a `CNAME` record named `animanga` pointing to `fizcode.github.io`.
 
 ## Updating the fingerprints
 
-If the app signing key changes (for example Play App Signing or a new upload key), add the new SHA-256 fingerprint to `sha256_cert_fingerprints` in `.well-known/assetlinks.json` and push. Keep every fingerprint you still use.
+If the app signing key changes (for example Play App Signing or a new upload key), add the new SHA-256 fingerprint to `sha256_cert_fingerprints` in `public/.well-known/assetlinks.json` and push. Keep every fingerprint you still use.
 
 ## Verify
 
