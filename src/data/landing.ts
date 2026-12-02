@@ -85,7 +85,7 @@ export const faqs: readonly { q: string; a: string }[] = [
   { q: 'Do I need an account?', a: 'No. There is no sign-up. Open the app and start browsing.' },
   {
     q: 'Does the app collect any data?',
-    a: 'Only crash reports. If the app crashes, Firebase Crashlytics sends me what went wrong plus basic device details like the phone model and Android version, so I can fix it. There is no usage tracking and no ads, and nothing about what you search or bookmark is sent. Your bookmarks are stored on your phone.',
+    a: 'No. The app never talks to a server of mine: no account, no analytics, no crash reports and no ads. Your bookmarks and settings are stored only on your phone. The privacy policy has the details.',
   },
   {
     q: 'Where does the data come from?',

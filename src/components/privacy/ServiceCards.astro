@@ -1,0 +1,52 @@
+---
+import { services } from '@/data/privacy';
+---
+
+<ul class="services">
+  {
+    services.map((service) => (
+      <li>
+        <a href={service.policy.href} target="_blank" rel="noopener">
+          <span class="name">{service.name}</span>
+          <span class="use">{service.use}</span>
+          <span class="policy">{service.policy.label} →</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .services {
+    max-width: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-12);
+  }
+  a {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: 22px;
+    border-radius: var(--shape-2xl);
+    border: 1px solid var(--color-outline-variant);
+    color: inherit;
+    text-decoration: none;
+    transition: background var(--duration-short);
+  }
+  a:hover { background: var(--color-surface-container); }
+  a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  .name { font: var(--weight-extrabold) var(--type-title-md)/1.2 var(--font-display); }
+  .use {
+    font: var(--weight-regular) var(--type-label-sm)/1.5 var(--font-body);
+    color: var(--color-on-surface-variant);
+  }
+  .policy {
+    font: var(--weight-bold) var(--type-label-sm)/1.4 var(--font-body);
+    color: var(--color-primary);
+  }
+</style>

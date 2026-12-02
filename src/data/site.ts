@@ -7,13 +7,12 @@ export const site = {
     'AniManga Info is an Android app for seasonal anime, top rankings and manga, with bookmarks. No account, no ads, no usage tracking.',
   packageName: 'dev.fizcode.animanga',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.fizcode.animanga',
-  // The policy still lives on fizcode.dev; point this at the page here once it moves
-  privacyUrl: 'https://fizcode.dev/privacy/animanga/',
+  privacyUrl: '/privacy/',
   caseStudyUrl: 'https://fizcode.dev/projects/animanga/',
   developer: {
     name: 'FizCode',
     url: 'https://fizcode.dev',
-    email: 'fizcode.dev@gmail.com',
+    email: 'fizcode@outlook.com',
     github: 'https://github.com/fizcode',
   },
 } as const;

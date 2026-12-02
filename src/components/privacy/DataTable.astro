@@ -1,0 +1,89 @@
+---
+import { dataRows } from '@/data/privacy';
+---
+
+<!-- A real table: screen readers announce each answer with its row and column -->
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Data</th>
+      <th scope="col">Sent to me?</th>
+      <th scope="col">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      dataRows.map((row) => (
+        <tr>
+          <th scope="row">{row.data}</th>
+          <td>
+            <span class:list={['badge', { yes: row.sentToMe }]}>{row.sentToMe ? 'Yes' : 'No'}</span>
+          </td>
+          <td class="note">{row.note}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    max-width: none;
+    border-collapse: separate;
+    border-spacing: 0 var(--space-8);
+  }
+  thead th {
+    padding: 0 20px;
+    text-align: left;
+    font: var(--weight-regular) var(--type-tag)/1.4 var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-on-surface-variant);
+  }
+  tbody th,
+  tbody td {
+    padding: 16px 20px;
+    background: var(--color-surface-container);
+    text-align: left;
+    vertical-align: middle;
+  }
+  tbody th {
+    border-radius: var(--shape-2xl) 0 0 var(--shape-2xl);
+    font: var(--weight-bold) var(--type-body-sm)/1.4 var(--font-display);
+    width: 36%;
+  }
+  tbody td:last-child { border-radius: 0 var(--shape-2xl) var(--shape-2xl) 0; }
+  .note {
+    font: var(--weight-regular) var(--type-label-sm)/1.5 var(--font-body);
+    color: var(--color-on-surface-variant);
+  }
+  .badge {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: var(--shape-full);
+    font: 500 var(--type-tag)/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  .badge.yes { background: var(--color-tertiary-container); color: var(--color-on-surface); }
+
+  /* On phones each row becomes a small card: the data, its answer, then the note */
+  @media (max-width: 640px) {
+    thead { display: none; }
+    table, tbody, tr, th, td { display: block; width: auto; }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px var(--space-12);
+      margin-bottom: var(--space-8);
+      padding: 16px 20px;
+      border-radius: var(--shape-2xl);
+      background: var(--color-surface-container);
+    }
+    tbody th, tbody td { width: auto; padding: 0; background: none; border-radius: 0; }
+    .note { grid-column: 1 / -1; }
+  }
+</style>

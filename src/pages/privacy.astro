@@ -1,0 +1,141 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/prose.css';
+import AmbientShapes from '@/components/layout/AmbientShapes.astro';
+import DataTable from '@/components/privacy/DataTable.astro';
+import PolicyHero from '@/components/privacy/PolicyHero.astro';
+import PolicySection from '@/components/privacy/PolicySection.astro';
+import PolicySummary from '@/components/privacy/PolicySummary.astro';
+import ServiceCards from '@/components/privacy/ServiceCards.astro';
+import TableOfContents from '@/components/privacy/TableOfContents.astro';
+import { site } from '@/data/site';
+
+const { appName, developer } = site;
+const mail = `mailto:${developer.email}`;
+---
+
+<Layout
+  title={`Privacy policy — ${appName}`}
+  description={`What the ${appName} Android app stores on your phone, what it sends to MyAnimeList and AniList, and what it never collects.`}
+>
+  <AmbientShapes single />
+  <PolicyHero />
+  <PolicySummary />
+
+  <div class="container layout">
+    <TableOfContents />
+    <article class="body">
+      <PolicySection id="who" title="Who I am">
+        <p>
+          {appName} is made by {developer.name}, an independent developer. “I” and “me” in this policy mean{' '}
+          {developer.name}. You can reach me at <a href={mail}>{developer.email}</a>.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="collect" title="What I collect">
+        <p>
+          Nothing. You don’t create an account or sign in, and the app never talks to a server of mine. So I receive no
+          information about you or about how you use the app: no analytics, no crash reports, no advertising ID.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="data" title="Data at a glance">
+        <DataTable />
+      </PolicySection>
+
+      <PolicySection id="device" title="What stays on your phone">
+        <p>The app keeps these in its private storage on your phone:</p>
+        <ul>
+          <li>
+            <strong>Your bookmarks.</strong> For each one: the title, poster link, type, rating and a few details of the
+            anime or manga you saved.
+          </li>
+          <li><strong>Your settings.</strong> The theme (system, light or dark), the title style and the content filter.</li>
+          <li><strong>Whether you have seen the introduction</strong> shown when you first open the app.</li>
+        </ul>
+        <p>
+          I can’t see any of it. If you use Android’s backup, your phone may include this data in your Google backup;
+          that is controlled by Google and your device settings, not by the app.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="services" title="Services the app talks to">
+        <p>
+          The anime and manga information comes from two services. The app connects to them directly, over a secure
+          (HTTPS) connection:
+        </p>
+        <ServiceCards />
+        <p>These requests contain:</p>
+        <ul>
+          <li>the text you type in a search, and the anime or manga you open;</li>
+          <li>your content filter, so MyAnimeList only returns the kind of titles you allowed;</li>
+          <li>an identifier of the app, which MyAnimeList requires for its API.</li>
+        </ul>
+        <p>
+          Like any website you visit, these services and the servers that deliver their images can see your IP address
+          and basic technical details of the connection. The app doesn’t send your name, email, location or any device
+          identifier. Their own privacy policies apply to what they receive. {appName} is not affiliated with
+          MyAnimeList or AniList.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="sharing" title="Sharing">
+        <p>
+          When you share a title, the app opens Android’s share sheet with its name and a link. You choose where it
+          goes, and I don’t see it.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="adult" title="Adult content and age">
+        <p>
+          The app can show titles that MyAnimeList marks as suggestive or explicit. They are hidden by default, and the
+          settings warn that they are meant for people aged 17 and older, and 21 and older. The app doesn’t check or
+          store your age, and it isn’t directed at children under 13.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="delete" title="Keeping and deleting your information">
+        <p>
+          Your bookmarks and settings stay on your phone until you clear the app’s storage in Android’s settings or
+          uninstall the app. I hold no copy, so there is nothing to ask me to delete.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="website" title="This website">
+        <p>
+          {site.url.replace('https://', '')} uses no cookies and no analytics. If you pick a color or dark mode here,
+          that choice is saved in your own browser and never sent anywhere. The page loads its fonts from Google Fonts
+          and is hosted on GitHub Pages, so Google and GitHub can see your IP address, as with any website. The site also
+          lets shared {appName} links open straight in the app.
+        </p>
+      </PolicySection>
+
+      <PolicySection id="changes" title="Changes and contact">
+        <p>
+          If the app starts to collect or share anything new, I’ll update this page and the “Last updated” date before
+          that version is released. Questions? Email <a href={mail}>{developer.email}</a>.
+        </p>
+      </PolicySection>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-72);
+    padding-bottom: var(--space-96);
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+</style>
