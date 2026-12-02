@@ -8,6 +8,12 @@ export const site = {
   packageName: 'dev.fizcode.animanga',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.fizcode.animanga',
   privacyUrl: '/privacy/',
+  /**
+   * Path of the links the app's share button makes, e.g. /details/tv/5114 (MyAnimeList media type and id).
+   * With the app installed Android opens them in the app; without it they reach this site, which has
+   * no such page, so the 404 page shows the "get the app" version for them (see SharedLink.astro).
+   */
+  sharedLinkPath: '^/details/[^/]+/\\d+/?$',
   caseStudyUrl: 'https://fizcode.dev/projects/animanga/',
   developer: {
     name: 'FizCode',

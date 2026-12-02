@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+import logo from '@/assets/logo.png';
+---
+
+<!--
+  Shown instead of "Page not found" when the address is a link shared from the app and the app isn't
+  installed. 404.astro decides which version shows; on Android it also opens Google Play after a moment.
+-->
+<section class="container shared" data-shared-link>
+  <Image src={logo} alt="" width={96} height={96} densities={[1, 2]} class="app-icon" />
+  <p class="type-eyebrow muted">Shared from {site.appName}</p>
+  <h1 class="type-display-md">This link opens in the app.</h1>
+  <p class="type-body-lg muted lead">
+    Someone shared an anime or manga with you. Get {site.appName} on Google Play, then open the link again to see it.
+  </p>
+  <div class="actions">
+    <Button href={site.playStoreUrl} icon="download">Get it on Google Play</Button>
+    <Button href="/" variant="tonal">What’s {site.name}?</Button>
+  </div>
+  <p class="type-label-sm muted opening" role="status" data-opening-store></p>
+</section>
+
+<style>
+  .shared {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-28);
+    padding-block: var(--space-96) var(--space-140);
+  }
+  /* The launcher icon is drawn on a white tile, so it keeps that tile in dark mode too */
+  .shared :global(.app-icon) {
+    width: 96px;
+    height: 96px;
+    border-radius: 28px;
+    background: #FFFFFF;
+    box-shadow: var(--elevation-glass);
+  }
+  p, h1 { margin: 0; }
+  .lead { max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  .opening:empty { display: none; }
+</style>

@@ -1,11 +1,39 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import AmbientShapes from '@/components/layout/AmbientShapes.astro';
+import SharedLink from '@/components/notfound/SharedLink.astro';
 import Button from '@/components/ui/Button.astro';
 import { site } from '@/data/site';
+
+// GitHub Pages serves this page for every address that doesn't exist, including links shared from the app
+const sharedTitle = `Open in ${site.appName}`;
 ---
 
 <Layout title={`Page not found — ${site.appName}`} noindex>
+  <!--
+    Runs before anything below is drawn, so the right version shows from the first frame.
+    A shared-app link shows the "get the app" version; on Android, Google Play opens after a moment.
+    `replace` keeps this page out of the history, so Back from Google Play returns to where the link was.
+    Nothing is stored or sent: the check only reads the address and the browser's own platform.
+  -->
+  <script
+    is:inline
+    define:vars={{ pattern: site.sharedLinkPath, store: site.playStoreUrl, title: sharedTitle, delayMs: 1000 }}
+  >
+    if (new RegExp(pattern).test(location.pathname)) {
+      document.documentElement.dataset.sharedLink = '';
+      document.title = title;
+      const android = navigator.userAgentData?.platform === 'Android' || /Android/i.test(navigator.userAgent);
+      if (android) {
+        setTimeout(() => location.replace(store), delayMs);
+        addEventListener('DOMContentLoaded', () => {
+          const status = document.querySelector('[data-opening-store]');
+          if (status) status.textContent = 'Opening Google Play…';
+        });
+      }
+    }
+  </script>
+
   <AmbientShapes single />
   <section class="container lost">
     <p class="type-eyebrow muted">404 · Page not found</p>
@@ -16,6 +44,7 @@ import { site } from '@/data/site';
       <Button href={site.playStoreUrl} newTab variant="tonal">Get the app</Button>
     </div>
   </section>
+  <SharedLink />
 </Layout>
 
 <style>
@@ -29,4 +58,8 @@ import { site } from '@/data/site';
   }
   p, h1 { margin: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+
+  /* Exactly one version shows: "Page not found" unless the script marked a shared-app link */
+  :global(:root[data-shared-link]) .lost { display: none; }
+  :global(:root:not([data-shared-link]) [data-shared-link]) { display: none; }
 </style>
