@@ -18,7 +18,9 @@ The same layering as the fizcode.dev portfolio: content and facts in `data/`, pu
 │   ├── .well-known/assetlinks.json   # Android Digital Asset Links (package name + signing fingerprints)
 │   ├── CNAME                         # Custom domain for GitHub Pages
 │   ├── .nojekyll
-│   └── favicon.png                   # The app icon
+│   ├── favicon.png                   # Tab icon, 96 px on a white tile
+│   ├── apple-touch-icon.png          # iPhone home screen icon, 180 px
+│   └── og-image.png                  # Link preview image, 1200 × 630
 ├── src/
 │   ├── assets/                       # App icon and phone screenshots (optimized to WebP at build)
 │   ├── components/
@@ -51,6 +53,10 @@ The same layering as the fizcode.dev portfolio: content and facts in `data/`, pu
 - **Screenshots**: replace the files in `src/assets/screens/` (portrait, about 1080×2400) and update the alt text in `src/data/screens.ts`.
 - **Colors and type**: `src/styles/tokens.css`.
 - **Privacy policy**: the text is in `src/pages/privacy.astro`; the summary cards, data table and services are in `src/data/privacy.ts`. It must match what the app really does (check the app's dependencies and manifest) and the Data safety form on Google Play. Change `lastUpdated` whenever the practices change, before that app version ships.
+
+## Shared links
+
+The app shares titles as links like `https://animanga.fizcode.dev/details/tv/5114`. With the app installed, Android opens them in the app (verified by `assetlinks.json`). Without it they reach this site, which has no such page, so GitHub Pages serves `404.html`. For addresses that match `sharedLinkPath` in `src/data/site.ts`, that page shows a "get the app" version instead of "Page not found", and on Android it opens Google Play after a second. Every other missing address still shows the normal 404.
 
 ## Deploy
 
