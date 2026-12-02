@@ -1,0 +1,30 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+---
+
+<section id="get" class="container section reveal">
+  <p class="type-eyebrow muted">Ready when you are</p>
+  <h2 class="type-display-lg">Find your next <strong>favorite.</strong></h2>
+  <div class="actions">
+    <Button href={site.playStoreUrl} newTab icon="download">Get it on Google Play</Button>
+    <span class="type-tag muted">Android · Entertainment · Rated 18+</span>
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-28);
+    padding-block: var(--space-72) 56px;
+  }
+  p, h2 { margin: 0; }
+  h2 strong { font-weight: var(--weight-black); color: var(--color-primary); }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-16);
+  }
+</style>

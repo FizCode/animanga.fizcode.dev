@@ -1,0 +1,79 @@
+/* Reset, page defaults and the few global effects shared by every page. Tokens live in tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchors stop below the floating header instead of underneath it */
+  scroll-padding-top: 112px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background var(--duration-theme) var(--ease-standard),
+    color var(--duration-theme) var(--ease-standard);
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+.muted {
+  color: var(--color-on-surface-variant);
+}
+
+/*
+ * Glass surfaces (header, bottom bar, chips) blur what is behind them. Some browsers can't
+ * (older web views, in-app browsers, devices with GPU effects switched off). There the glass
+ * would only be a see-through tint and text under it would show through, so it turns almost solid.
+ * Layout.astro sets data-no-blur on <html> when neither form of backdrop-filter is supported.
+ */
+:root[data-no-blur] {
+  --glass-fill: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Scroll-driven rise-in; browsers without view timelines just show the content */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--reveal-distance)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

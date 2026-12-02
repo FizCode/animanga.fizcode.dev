@@ -1,0 +1,43 @@
+---
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ColorsCard from './ColorsCard.astro';
+import { features } from '@/data/landing';
+
+// The colors card counts as one of the features
+const count = String(features.length + 1).padStart(2, '0');
+---
+
+<section id="features" class="container section">
+  <SectionHeader title="Small things, done right" meta={`${count} features`} />
+  <div class="grid">
+    <ColorsCard />
+    {
+      features.map((feature) => (
+        <FeatureCard icon={feature.icon} title={feature.title} tone={feature.tone} class="reveal">
+          {feature.text}
+        </FeatureCard>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    padding-block: var(--space-40) var(--space-96);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-20);
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

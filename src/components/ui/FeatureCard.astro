@@ -1,0 +1,49 @@
+---
+import type { IconName } from '@/data/icons';
+import IconChip from './IconChip.astro';
+
+interface Props {
+  icon: IconName;
+  title: string;
+  tone?: 'primary' | 'secondary' | 'tertiary';
+  class?: string;
+}
+
+const { icon, title, tone = 'primary', class: className } = Astro.props;
+---
+
+<div class:list={['feature', className]}>
+  <IconChip icon={icon} tone={tone} />
+  <h3>{title}</h3>
+  <p class="type-body-sm"><slot /></p>
+</div>
+
+<style>
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: 32px;
+    border-radius: var(--shape-4xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-outline-variant);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature {
+      transition:
+        border-radius var(--duration-long) var(--ease-spring),
+        transform var(--duration-long) var(--ease-spring);
+    }
+  }
+  .feature:hover { border-radius: var(--shape-xl); transform: var(--lift-hover); }
+  h3 {
+    margin: 0;
+    font: var(--weight-extrabold) 24px/1.2 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  p { margin: 0; color: var(--color-on-surface-variant); }
+
+  @media (max-width: 640px) {
+    .feature { padding: var(--space-24); border-radius: var(--shape-2xl); }
+  }
+</style>

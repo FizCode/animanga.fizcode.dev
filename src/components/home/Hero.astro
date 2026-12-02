@@ -1,0 +1,75 @@
+---
+import Button from '@/components/ui/Button.astro';
+import GlassChip from '@/components/ui/GlassChip.astro';
+import MorphingShape from '@/components/ui/MorphingShape.astro';
+import PhoneFrame from '@/components/ui/PhoneFrame.astro';
+import { screens } from '@/data/screens';
+import { site } from '@/data/site';
+---
+
+<section id="top" class="container hero">
+  <div class="copy">
+    <p class="type-eyebrow muted">Anime &amp; manga info · for Android</p>
+    <h1 class="type-display-lg">Every season, every ranking, <strong>one tidy app.</strong></h1>
+    <p class="type-body-lg muted lead">
+      Browse seasonal anime, top rankings and manga, and bookmark your favorites. Clean, fast, and no account needed.
+    </p>
+    <div class="actions">
+      <Button href={site.playStoreUrl} newTab icon="download">Get it on Google Play</Button>
+      <Button href="#tour" variant="tonal">Take the tour</Button>
+    </div>
+    <GlassChip status>No account · No ads · No usage tracking</GlassChip>
+  </div>
+
+  <div class="visual">
+    <MorphingShape size={520} fill="secondary" />
+    <PhoneFrame screen={screens.seasonal} tilt={-6} eager class="side left" />
+    <PhoneFrame screen={screens.detail} tilt={6} eager class="side right" />
+    <PhoneFrame screen={screens.home} size="lg" eager />
+    <div class="source"><GlassChip floating>Data from MyAnimeList &amp; AniList</GlassChip></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-48);
+    padding-block: 88px 112px;
+  }
+  .copy {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  h1, p { margin: 0; }
+  /* A little smaller than the closing display line, so the headline keeps to three lines */
+  h1 { font-size: clamp(48px, 6.6vw, 92px); }
+  .lead { max-width: 500px; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+
+  .visual {
+    flex: 1 1 460px;
+    min-width: 0;
+    height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .visual :global(.side) { position: absolute; top: 120px; }
+  .visual :global(.left) { left: 4%; }
+  .visual :global(.right) { right: 4%; }
+  .source { position: absolute; left: 0; bottom: 28px; }
+
+  @media (max-width: 640px) {
+    .hero { padding-block: 56px 72px; }
+    .visual { height: 440px; }
+    .visual :global(.side) { display: none; }
+  }
+</style>

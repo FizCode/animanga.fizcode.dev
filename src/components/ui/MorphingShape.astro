@@ -1,0 +1,34 @@
+---
+import { lobedPath, LOADER_SEQUENCE } from '@/lib/shapes';
+
+interface Props {
+  /** Width in px; the shape is centred in its (positioned) parent */
+  size: number;
+  /** Container color it is filled with */
+  fill?: 'primary' | 'secondary' | 'tertiary' | 'surface';
+  /** Where in the shape sequence it starts, so several shapes on one page don't morph in step */
+  offset?: number;
+}
+
+const { size, fill = 'primary', offset = 0 } = Astro.props;
+const start = LOADER_SEQUENCE[offset % LOADER_SEQUENCE.length];
+---
+
+<svg class:list={['shape', fill]} style={`--size: ${size}px`} viewBox="0 0 100 100" aria-hidden="true">
+  <path data-shape-morph={offset} d={lobedPath(start)} />
+</svg>
+
+<style>
+  .shape {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size);
+    max-width: 110%;
+    transform: translate(-50%, -50%);
+  }
+  .primary { fill: var(--color-primary-container); }
+  .secondary { fill: var(--color-secondary-container); }
+  .tertiary { fill: var(--color-tertiary-container); }
+  .surface { fill: var(--color-surface); }
+</style>

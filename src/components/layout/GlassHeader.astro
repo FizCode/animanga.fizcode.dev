@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import { DEFAULT_SEED, SEEDS } from '@/lib/theme';
+import { lobedPath } from '@/lib/shapes';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import IconButton from '@/components/ui/IconButton.astro';
+import SeedSwatch from '@/components/ui/SeedSwatch.astro';
+import { headerLinks, site } from '@/data/site';
+import logo from '@/assets/logo.png';
+
+const [first] = SEEDS;
+const currentShape = lobedPath([first.lobes, 0.07, 0], 40, 120);
+---
+
+<header class="header" data-header>
+  <div class="bar">
+    <a href="/#top" class="brand">
+      <Image src={logo} alt="" width={40} height={40} class="logo" />
+      <span class="type-title-md">{site.name}</span>
+    </a>
+    <nav aria-label="Sections" class="links">
+      {headerLinks.map((link) => <a href={`/#${link.target}`} class="link">{link.label}</a>)}
+    </nav>
+    <div class="controls">
+      <button
+        type="button"
+        class="seed-toggle"
+        data-seed-toggle
+        aria-label="Theme color"
+        aria-expanded="false"
+        aria-controls="seed-pop"
+      >
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d={currentShape} data-seed-shape /></svg>
+      </button>
+      <div role="group" aria-label="Theme color" class="seeds">
+        {SEEDS.map(({ seed, lobes }) => <SeedSwatch seed={seed} lobes={lobes} pressed={seed === DEFAULT_SEED} />)}
+      </div>
+      <IconButton label="Toggle dark mode" pressed={false} data-dark-toggle>
+        <Icon name="moon" size="sm" />
+      </IconButton>
+      <Button href={site.playStoreUrl} newTab size="md" class="get">Get the app</Button>
+    </div>
+  </div>
+  <div id="seed-pop" role="group" aria-label="Theme color" class="seed-pop" hidden data-seed-pop>
+    {SEEDS.map(({ seed, lobes }) => <SeedSwatch seed={seed} lobes={lobes} pressed={seed === DEFAULT_SEED} />)}
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: var(--space-16);
+    z-index: 5;
+    max-width: var(--container-max);
+    margin: var(--space-16) auto 0;
+    padding: 0 var(--space-16);
+  }
+  /* Slides up out of sight and shrinks a little; focusing anything inside brings it back */
+  .header {
+    transform-origin: 50% 0;
+  }
+  .header[data-hidden]:not(:focus-within) {
+    transform: translateY(calc(-100% - 64px)) scale(var(--header-hide-scale));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .header { transition: transform var(--duration-header) var(--ease-emphasized); }
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: 8px 8px 8px 10px;
+    border-radius: var(--shape-full);
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--elevation-glass);
+    backdrop-filter: blur(var(--blur-lg)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(var(--glass-saturate));
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: var(--shape-sm); }
+  /* The icon is drawn for a white launcher tile, so it keeps that tile in dark mode too */
+  .brand :global(.logo) {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #FFFFFF;
+  }
+  .links { display: flex; gap: var(--space-4); }
+  .link {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--shape-full);
+    color: inherit;
+    text-decoration: none;
+    font: var(--weight-semibold) var(--type-label-md)/1 var(--font-body);
+  }
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--duration-short);
+  }
+  .link:hover::after { opacity: var(--state-hover); }
+  .link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  .controls { display: flex; align-items: center; gap: var(--space-8); }
+  .seeds { display: flex; align-items: center; gap: 2px; }
+
+  .seed-toggle,
+  .seed-pop { display: none; }
+
+  @media (max-width: 900px) {
+    .links { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .bar {
+      gap: var(--space-8);
+      padding: 6px 6px 6px 12px;
+    }
+    .brand span { display: none; }
+    /* The five swatches fold into one button showing the current theme; the rest open below the bar */
+    .seeds { display: none; }
+    .controls { gap: var(--space-4); }
+    .seed-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      border-radius: var(--shape-full);
+      background: transparent;
+      cursor: pointer;
+    }
+    .seed-toggle svg { width: 40px; height: 40px; overflow: visible; }
+    .seed-toggle path {
+      fill: var(--seed-current);
+      stroke: var(--color-on-surface);
+      stroke-width: 7;
+      stroke-linejoin: round;
+    }
+    .seed-toggle:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+    .seed-pop:not([hidden]) {
+      position: absolute;
+      top: calc(100% + var(--space-8));
+      right: var(--space-16);
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--shape-full);
+      background: var(--glass-fill);
+      border: 1px solid var(--glass-edge);
+      box-shadow: var(--elevation-glass);
+      backdrop-filter: blur(var(--blur-lg)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(var(--glass-saturate));
+    }
+  }
+</style>

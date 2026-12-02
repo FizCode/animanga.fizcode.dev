@@ -1,0 +1,77 @@
+---
+import IconChip from '@/components/ui/IconChip.astro';
+import { privacyPoints } from '@/data/landing';
+import { site } from '@/data/site';
+---
+
+<section id="privacy" class="container section reveal">
+  <div class="panel">
+    <p class="type-eyebrow muted">Private by design</p>
+    <h2 class="statement">No account. No ads. <strong>No usage tracking.</strong></h2>
+    <p class="type-body-md muted detail">
+      When you search or open a title, the request goes straight to MyAnimeList and AniList to get the data. The only
+      thing that reaches me is a crash report if the app breaks: what went wrong and on what kind of device, never what
+      you searched or saved. Your bookmarks stay on your phone.
+    </p>
+    <ul class="points">
+      {
+        privacyPoints.map((point) => (
+          <li>
+            <IconChip icon={point.icon} tone={point.tone} />
+            <span class="type-title-md">{point.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <a href={site.privacyUrl} class="policy">Read the privacy policy →</a>
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-40) var(--space-96); }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-36);
+    padding: 56px 48px;
+    border-radius: var(--shape-5xl);
+    background: var(--color-surface-container);
+  }
+  p, h2 { margin: 0; }
+  .statement {
+    max-width: 900px;
+    font: var(--weight-light) clamp(34px, 4.6vw, 64px)/1.02 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .statement strong { font-weight: var(--weight-extrabold); }
+  .detail { max-width: 640px; line-height: 1.7; }
+  .points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-12);
+  }
+  .points li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    border-radius: var(--shape-2xl);
+    background: var(--color-surface);
+  }
+  .policy {
+    align-self: flex-start;
+    font: var(--weight-bold) var(--type-label-md)/1.4 var(--font-body);
+    color: var(--color-primary);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .policy:hover { text-decoration: underline; }
+  .policy:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+
+  @media (max-width: 640px) {
+    .panel { padding: 36px 24px; border-radius: var(--shape-3xl); }
+  }
+</style>
