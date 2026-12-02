@@ -1,0 +1,20 @@
+---
+import type { SectionId } from '@/data/privacy';
+
+interface Props {
+  id: SectionId;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="prose">
+  <h2>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  /* Anchors stop below the floating header */
+  section { scroll-margin-top: 112px; }
+</style>

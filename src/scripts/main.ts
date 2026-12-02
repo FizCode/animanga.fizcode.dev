@@ -19,7 +19,9 @@ if (header) watchHeader(header);
 const dock = first<HTMLElement>('[data-dock]');
 if (dock) watchDock(dock);
 
+// Bottom dock (landing page) and "On this page" (privacy policy)
 trackSections(all<HTMLAnchorElement>('[data-scroll-spy] [data-nav-item]'));
+trackSections(all<HTMLAnchorElement>('[data-toc-link]'));
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   all<SVGPathElement>('[data-shape-morph]').forEach(startShapeMorph);

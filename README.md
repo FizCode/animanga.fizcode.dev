@@ -1,6 +1,6 @@
 # animanga.fizcode.dev
 
-The website of **AniManga Info**, the Android app (`dev.fizcode.animanga`). It is a landing page for the app, and it hosts the Digital Asset Links file that ties the app to this domain (Google needs it for credential sharing and app links):
+The website of **AniManga Info**, the Android app (`dev.fizcode.animanga`). It is a landing page for the app, its [privacy policy](https://animanga.fizcode.dev/privacy/) (the URL listed on Google Play), and it hosts the Digital Asset Links file that ties the app to this domain (Google needs it for credential sharing and app links):
 
 ```
 https://animanga.fizcode.dev/.well-known/assetlinks.json
@@ -24,11 +24,12 @@ The same layering as the fizcode.dev portfolio: content and facts in `data/`, pu
 │   ├── components/
 │   │   ├── ui/                       # Small reusable pieces (Button, Icon, PhoneFrame, TagList, …)
 │   │   ├── layout/                   # Glass header, bottom dock, footer, ambient shapes, fonts
-│   │   └── home/                     # Sections of the landing page
-│   ├── data/                         # site.ts (app facts and links), landing.ts (section copy), screens.ts, icons.ts
+│   │   ├── home/                     # Sections of the landing page
+│   │   └── privacy/                  # Parts of the privacy policy page
+│   ├── data/                         # site.ts (app facts and links), landing.ts and privacy.ts (page copy), screens.ts, icons.ts
 │   ├── layouts/Layout.astro
 │   ├── lib/                          # Theme, shape and SEO helpers
-│   ├── pages/                        # index, 404, robots.txt, sitemap.xml
+│   ├── pages/                        # index, privacy, 404, robots.txt, sitemap.xml
 │   ├── scripts/                      # Theme switching, header/dock on scroll, scroll spy, shape morph
 │   └── styles/                       # tokens.css, base.css
 ├── astro.config.mjs
@@ -49,6 +50,7 @@ The same layering as the fizcode.dev portfolio: content and facts in `data/`, pu
 - **Copy and links**: app facts, the Play Store link and the privacy policy link are in `src/data/site.ts`; the tour, features, privacy points and FAQ are in `src/data/landing.ts`.
 - **Screenshots**: replace the files in `src/assets/screens/` (portrait, about 1080×2400) and update the alt text in `src/data/screens.ts`.
 - **Colors and type**: `src/styles/tokens.css`.
+- **Privacy policy**: the text is in `src/pages/privacy.astro`; the summary cards, data table and services are in `src/data/privacy.ts`. It must match what the app really does (check the app's dependencies and manifest) and the Data safety form on Google Play. Change `lastUpdated` whenever the practices change, before that app version ships.
 
 ## Deploy
 

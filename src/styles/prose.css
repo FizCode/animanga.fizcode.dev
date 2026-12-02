@@ -1,0 +1,16 @@
+/* Running text of a long page (the privacy policy). Wrap it in <div class="prose">. */
+
+.prose { display: flex; flex-direction: column; gap: 18px; }
+.prose > * { margin: 0; max-width: 680px; }
+
+.prose h2 {
+  font: var(--weight-extrabold) 28px/1.2 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.prose p,
+.prose li { font: var(--weight-regular) var(--type-body-md)/1.7 var(--font-body); color: var(--color-on-surface-variant); }
+.prose strong { color: var(--color-on-surface); font-weight: var(--weight-bold); }
+.prose a { color: var(--color-primary); font-weight: var(--weight-bold); text-underline-offset: 4px; }
+.prose a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 4px; }
+.prose ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--space-8); }
+.prose li::marker { color: var(--color-primary); }
